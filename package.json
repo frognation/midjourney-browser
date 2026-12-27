@@ -1,0 +1,18 @@
+{
+  "name": "mj-browser",
+  "version": "1.2.0",
+  "description": "Local one-step browser controls for the Midjourney website in Chrome on macOS.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "4.6.7"
+  }
+}

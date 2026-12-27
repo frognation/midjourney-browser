@@ -1,0 +1,4 @@
+interface:
+  display_name: "Midjourney Browser"
+  short_description: "미드저니 V9 웹에서 프롬프트 입력, 한 건 생성과 원본 저장"
+  default_prompt: "$midjourney-browser V9 HD, 9:16, Thinking 끔 기준으로 연결과 비용만 로컬에서 확인해 줘. 생성하지 마."

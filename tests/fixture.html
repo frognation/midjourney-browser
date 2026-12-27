@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'">
+<title>MJ Browser · 로컬 동작 확인</title>
+<style>
+*{box-sizing:border-box}body{margin:8vh auto;font:16px -apple-system,BlinkMacSystemFont,sans-serif;max-width:760px;padding:0 24px;color:#17253a;background:#f8fafc}header{display:flex;align-items:center;justify-content:space-between}small{color:#446180;font-weight:600}h1{font-size:30px;letter-spacing:-1px}textarea{display:block;width:100%;padding:18px;border:1px solid #b5c5d7;border-radius:12px;font:inherit;line-height:1.6;background:white;color:inherit;resize:vertical}textarea:focus{outline:3px solid #356edd}button,a{font:inherit;font-weight:600;color:#245aba}button{padding:10px 18px;border:0;border-radius:8px;cursor:pointer;background:#245aba;color:#fff}output{display:block;padding:18px 0;margin:14px 0;border-top:1px solid #d6e1ed;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}nav{display:flex;gap:12px;margin:10px 0}p{line-height:1.6;color:#44556a}
+</style>
+<header><small>로컬 테스트 · 네트워크 차단</small><a href="#create">Create</a></header>
+<h1>브라우저 직접 제어 확인</h1>
+<p>Enter를 누르면 이 페이지의 횟수만 올라갑니다. 실제 생성 요청은 전송하지 않습니다.</p>
+<textarea rows="4" aria-label="Prompt" placeholder="What would you like to imagine?"></textarea>
+<nav><button id="test" type="button">Submit</button></nav>
+<output id="count" aria-live="polite">로컬 제출 0회</output>
+<div id="history"></div><div id="detail" hidden><button type="button" id="save">Download image</button></div>
+<script>
+const field=document.querySelector('textarea'),counter=document.querySelector('output');
+let n=0,selected=0;
+function submit(){
+ if(!field.value.trim())return;
+ const v=field.value;
+ counter.textContent='로컬 제출 '+(++n)+'회 · '+v;
+ field.value='';
+ document.querySelector('#history').replaceChildren(...[1,2,3,4].map(i=>{
+ const a=document.createElement('a'); a.textContent='결과 '+i+'  '; a.href='#result-'+i;
+ a.addEventListener('click',()=>{selected=i;document.querySelector('#detail').hidden=false;counter.textContent='로컬 제출 '+n+'회 · 결과 '+i+' 선택';});
+ return a;
+ }));
+}
+field.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();submit()}});
+document.querySelector('#test').addEventListener('click',submit);
+document.querySelector('#save').addEventListener('click',()=>{counter.textContent='로컬 제출 '+n+'회 · 결과 '+selected+' 다운로드 버튼 확인';});
+</script>
+</html>
